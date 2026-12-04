@@ -284,8 +284,7 @@ fileignoreconfig:
 - filename: android/app/src/main/java/io/mosip/residentapp/InjiVciClientModule.java
   checksum: 17f55840bab193bc353034445ba4fce53e1ce466e95f616c15a1351f8d2f23bc
 - filename: ios/Inji.xcworkspace/xcshareddata/swiftpm/Package.resolved
-  checksum: 3e0cab407caf19f277ff5942907d9e67c85847d5bf80003c0d54e17473a70bb3
-  checksum: f916e0ccab422199540dfd27f963fc18873c3b36f642d0c8e370687b634450a1
+  checksum: f5c7d8f01bf7586449cdb133dea8e975dad181e6074e797eb89c2a2976d3cf09
 - filename: injitest/src/main/resources/Vids.json
   checksum: 8bcffed7a6dd565ae695e1b29de0655e10bd5c5420af2718defd593a687b8817
 - filename: injitest/src/main/java/inji/utils/UpdateNetworkSettings.java
@@ -770,4 +769,6 @@ fileignoreconfig:
   checksum: a40f5397ee79cd387de5e8a5d4b9d60c608f95128519a7075690bb9241419020
 - filename: shared/mdocPresentation/trustedReaderRoots.test.ts
   checksum: f1b0c5e1a7685adaf4bfec3bb3a1265db940e63ff19cbb840777f66ca4bdb039
+- filename: shared/openID4VP/walletConfig/LocalTestVerifierCAs.ts
+  checksum: aab4a90bb2faa9ded97e078a2fb5bc693e473aba1084b56c17a9ae35a0a1f8ae
 version: "1.0"

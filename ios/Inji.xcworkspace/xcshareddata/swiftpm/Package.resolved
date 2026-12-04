@@ -76,10 +76,10 @@
     {
       "identity" : "inji-openid4vp-ios-swift",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/inji/inji-openid4vp-ios-swift",
+      "location" : "https://github.com/Kaushikgupta469/inji-openid4vp-ios-swift",
       "state" : {
-        "branch" : "develop",
-        "revision" : "aec4d94aa15f975603635ca17b1808e24a8514b2"
+        "branch" : "feature/x509-san-dns",
+        "revision" : "ce6ea368d070073098b18c2631dd131037217aa3"
       }
     },
     {

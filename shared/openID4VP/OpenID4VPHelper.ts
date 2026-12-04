@@ -11,6 +11,7 @@ import {JWT_ALG_TO_KEY_TYPE} from '../constants';
 import {SignatureAlgorithms} from '../cryptoutil/KeyTypes';
 import {UnsignedVPToken, VPTokenSigningResult} from './openid4vp.types';
 import {defaultWalletConfig} from './walletConfig/WalletConfig';
+import {getLocalTestVerifierTrustAnchors} from './walletConfig/LocalTestVerifierCAs';
 import forge from 'node-forge';
 
 export async function getWalletConfig() {
@@ -35,6 +36,25 @@ export async function getWalletConfig() {
     verifierTrustAnchors.every(trustAnchor => typeof trustAnchor === 'string')
       ? verifierTrustAnchors
       : [];
+
+  // TEST BRANCH ONLY (wallet-san-dns-test), do not merge: x509_san_dns testing on Android and iOS.
+  // Verifiers using request_uri_method=post (e.g. walt.id) need x509_san_dns in client_id_prefixes_supported;
+  // with no list, the library default already has it. The extra CAs (CA1, CA2, ...) are listed in
+  // walletConfig/LocalTestVerifierCAs.ts.
+  const clientIdPrefixes = walletConfig['client_id_prefixes_supported'];
+  if (
+    Array.isArray(clientIdPrefixes) &&
+    !clientIdPrefixes.includes('x509_san_dns')
+  ) {
+    walletConfig['client_id_prefixes_supported'] = [
+      ...clientIdPrefixes,
+      'x509_san_dns',
+    ];
+  }
+  walletConfig['verifier_trust_anchors'] = [
+    ...walletConfig['verifier_trust_anchors'],
+    ...getLocalTestVerifierTrustAnchors(),
+  ];
 
   try {
     const trustedVerifiersResponse =

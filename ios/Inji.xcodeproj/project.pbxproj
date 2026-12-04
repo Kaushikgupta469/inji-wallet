@@ -1180,9 +1180,9 @@
 /* Begin XCRemoteSwiftPackageReference section */
 		E660F6F92FF23611007D2934 /* XCRemoteSwiftPackageReference "inji-openid4vp-ios-swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/inji/inji-openid4vp-ios-swift";
+			repositoryURL = "https://github.com/Kaushikgupta469/inji-openid4vp-ios-swift";
 			requirement = {
-				branch = develop;
+				branch = "feature/x509-san-dns";
 				kind = branch;
 			};
 		};
