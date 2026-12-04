@@ -39,7 +39,28 @@ uyEw1EXPrCFnoYtfJdtwVEOc0K46mgIgNvjUPFl0sRMararb9jDvJ85PfYqDvDjA
 -----END CERTIFICATE-----
 `,
 
-  // CA2: `
+  // inji-mock-services x509_san_dns verifier (PR inji/inji-mock-services#172), works on Android and iOS.
+  // "Inji Mock SAN DNS Root CA", P-256, valid to 2036-12-01, generated locally by
+  // openid4vp-service/x509/generate-san-dns-root-ca.sh. Its private key stays in that clone and is never committed.
+  // SHA-256 BB:6F:02:45:BD:5B:2F:A1:B3:2D:96:EC:23:90:7C:DD:3F:B4:E6:3C:4E:F2:77:06:B2:E3:69:89:B3:A2:2C:63
+  // For each new tunnel host: run generate-san-dns-certificates.sh and restart the mock; this CA stays the same.
+  CA2: `
+-----BEGIN CERTIFICATE-----
+MIICAjCCAaegAwIBAgIUS7dS/Uv42WjrRfVL/T+/IMA6tlEwCgYIKoZIzj0EAwIw
+TjELMAkGA1UEBhMCSU4xGzAZBgNVBAoMEkluamkgTW9jayBTZXJ2aWNlczEiMCAG
+A1UEAwwZSW5qaSBNb2NrIFNBTiBETlMgUm9vdCBDQTAeFw0yNjEyMDQxMTQ2MTFa
+Fw0zNjEyMDExMTQ2MTFaME4xCzAJBgNVBAYTAklOMRswGQYDVQQKDBJJbmppIE1v
+Y2sgU2VydmljZXMxIjAgBgNVBAMMGUluamkgTW9jayBTQU4gRE5TIFJvb3QgQ0Ew
+WTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARAcAEgY+bNsg8oopTDM+vikNcBDu4X
+uQ0rGXb5dyk7sDhx2jo9I/zKDLs9k7pMoRfLIYPbRKkAV15eOhiZc+JPo2MwYTAd
+BgNVHQ4EFgQU6tzQ/eY+w6YJ6GOCSsgarj0Lru8wHwYDVR0jBBgwFoAU6tzQ/eY+
+w6YJ6GOCSsgarj0Lru8wDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAQYw
+CgYIKoZIzj0EAwIDSQAwRgIhANRfe7p3cax+A1GghyGQzIaMF1PmQDK8kQchLe/8
+d3usAiEAyhpvMGKvGHZINWRn3VjQOnTzOf5dBYfFIBZSJtA315U=
+-----END CERTIFICATE-----
+`,
+
+  // CA3: `
   // -----BEGIN CERTIFICATE-----
   // paste the certificate here
   // -----END CERTIFICATE-----

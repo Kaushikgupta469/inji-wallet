@@ -770,5 +770,5 @@ fileignoreconfig:
 - filename: shared/mdocPresentation/trustedReaderRoots.test.ts
   checksum: f1b0c5e1a7685adaf4bfec3bb3a1265db940e63ff19cbb840777f66ca4bdb039
 - filename: shared/openID4VP/walletConfig/LocalTestVerifierCAs.ts
-  checksum: aab4a90bb2faa9ded97e078a2fb5bc693e473aba1084b56c17a9ae35a0a1f8ae
+  checksum: c7de99fbdf93f069afc5b9246114c1d5cdd27564a5f5bc12545104c611772b65
 version: "1.0"
