@@ -14,6 +14,11 @@ import {defaultWalletConfig} from './walletConfig/WalletConfig';
 import {getLocalTestVerifierTrustAnchors} from './walletConfig/LocalTestVerifierCAs';
 import forge from 'node-forge';
 
+// TEST BRANCH ONLY (wallet-san-dns-test), do not merge: dev/test relaxation of the x509_san_dns response_uri host
+// check, forced on locally so verifiers like inji-verify (client_id x509_san_dns:test.example.com, response_uri on its
+// own host) can be tested before the inji-config property below is set in the environment.
+const LOCAL_TEST_SKIP_RESPONSE_URI_HOST_MATCH = true;
+
 export async function getWalletConfig() {
   const config = await getAllConfigurations();
   let walletConfig = config.openid4vpWalletConfig;
@@ -55,6 +60,12 @@ export async function getWalletConfig() {
     ...walletConfig['verifier_trust_anchors'],
     ...getLocalTestVerifierTrustAnchors(),
   ];
+  // Same property as the web wallet: inji-config mosip.inji.openid4vpSkipResponseUriHostMatch (inji-config#2241), read
+  // by mimoto (mimoto#1191). The libraries keep the HTTPS and certificate checks. Needs the iOS library at 2ec8532 or
+  // later; on Android, OpenId4VPUtils.parseWalletConfig does not pass it to the library yet.
+  walletConfig['skip_response_uri_host_match'] =
+    config.openid4vpSkipResponseUriHostMatch === 'true' ||
+    LOCAL_TEST_SKIP_RESPONSE_URI_HOST_MATCH;
 
   try {
     const trustedVerifiersResponse =

@@ -60,7 +60,28 @@ d3usAiEAyhpvMGKvGHZINWRn3VjQOnTzOf5dBYfFIBZSJtA315U=
 -----END CERTIFICATE-----
 `,
 
-  // CA3: `
+  // inji-verify x509_san_dns verifier, client_id x509_san_dns:test.example.com (its bundled sample keystore,
+  // verify-core/src/main/resources/sample-keystore/test.p12). Self-signed Ed25519 leaf, CA:FALSE, SAN test.example.com,
+  // valid to 2029-08-19, so it is pinned as its own trust anchor.
+  // SHA-256 2D:80:E7:A8:97:19:E8:BE:77:34:3F:54:4E:77:C7:CC:D0:B2:13:BE:07:53:3C:92:E5:15:4A:5B:0C:D9:34:73
+  // Its response_uri is on the inji-verify host, not test.example.com, so it also needs skip_response_uri_host_match
+  // (see OpenID4VPHelper.ts).
+  CA3: `
+-----BEGIN CERTIFICATE-----
+MIIBszCCAWWgAwIBAgIUPDfNTe/tumHbOKIuS1RTSS9L+1EwBQYDK2VwMDoxCzAJ
+BgNVBAYTAklOMQ0wCwYDVQQKDARUZXN0MQ0wCwYDVQQLDARUZXN0MQ0wCwYDVQQD
+DAR0ZXN0MB4XDTI2MDgyMDEzMzUwNFoXDTI5MDgxOTEzMzUwNFowOjELMAkGA1UE
+BhMCSU4xDTALBgNVBAoMBFRlc3QxDTALBgNVBAsMBFRlc3QxDTALBgNVBAMMBHRl
+c3QwKjAFBgMrZXADIQC5NqEXdbLZXBJRpbIyoN7BR/g3YaIpu1Ccv485cnXbHKN9
+MHswHQYDVR0OBBYEFEK1pNdfd5vCSvp38wdTPxBlxwW7MB8GA1UdIwQYMBaAFEK1
+pNdfd5vCSvp38wdTPxBlxwW7MAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgbA
+MBsGA1UdEQQUMBKCEHRlc3QuZXhhbXBsZS5jb20wBQYDK2VwA0EA2+o0adKCB6mf
+jRSkMZ/D9ZLNeBGc4hDj2EwKYXBPhVnGqDIbzX7jz3Bs/Oeh263dovtAy5NDuqG3
+JlVPx+vKBw==
+-----END CERTIFICATE-----
+`,
+
+  // CA4: `
   // -----BEGIN CERTIFICATE-----
   // paste the certificate here
   // -----END CERTIFICATE-----
