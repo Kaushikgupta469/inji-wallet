@@ -81,7 +81,28 @@ JlVPx+vKBw==
 -----END CERTIFICATE-----
 `,
 
-  // CA4: `
+  // Hovi x509_hash verifier (client_id x509_hash:m4qccQ8JLdIhBz2APzJB87CxJTQyxLJJtLupZ63wChE). Its leaf
+  // (CN=Hovi, SAN core-agent.hovi.id) is issued by the German EUDI sandbox registrar CA "C=DE, CN=German Registrar",
+  // listed in https://trustlists-sandbox.eudihub.de/wrpac-provider.jwt. P-256, valid to 2028-01-16.
+  // SHA-256 74:21:22:1C:B1:DA:97:B3:ED:B4:AD:2C:CB:4D:00:CB:DC:ED:1E:13:16:BF:67:68:E6:77:21:8C:DB:24:6D:3E
+  CA4: `
+-----BEGIN CERTIFICATE-----
+MIICLzCCAdSgAwIBAgIUHyRjE466YA7tc888k03Ou2QodF4wCgYIKoZIzj0EAwIw
+KDELMAkGA1UEBhMCREUxGTAXBgNVBAMMEEdlcm1hbiBSZWdpc3RyYXIwHhcNMjYw
+MTE2MTExNTU0WhcNMjgwMTE2MTExNTU0WjAoMQswCQYDVQQGEwJERTEZMBcGA1UE
+AwwQR2VybWFuIFJlZ2lzdHJhcjBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABMef
+Y2X4ixfRkWEvp9grF2i21z6PKZsr8zzBaJ/+GnotCeH2cJ6GtLhxXhHfJjrETsMN
+IGhVaJoHoHcZTBHJrfyjgdswgdgwHQYDVR0OBBYEFKnCo9ovbaxU7s65TugsySwA
+g4AzMB8GA1UdIwQYMBaAFKnCo9ovbaxU7s65TugsySwAg4AzMBIGA1UdEwEB/wQI
+MAYBAf8CAQAwDgYDVR0PAQH/BAQDAgEGMCoGA1UdEgQjMCGGH2h0dHBzOi8vc2Fu
+ZGJveC5ldWRpLXdhbGxldC5vcmcwRgYDVR0fBD8wPTA7oDmgN4Y1aHR0cHM6Ly9z
+YW5kYm94LmV1ZGktd2FsbGV0Lm9yZy9zdGF0dXMtbWFuYWdlbWVudC9jcmwwCgYI
+KoZIzj0EAwIDSQAwRgIhAIY7ERpRrDRl0lr5H5uxjJ83JR4qua2sfPKxX+pl4Qw+
+AiEA2qL6LXVORA2r2VZjSEknfciwIG7laA12kjnyGAD3V/A=
+-----END CERTIFICATE-----
+`,
+
+  // CA5: `
   // -----BEGIN CERTIFICATE-----
   // paste the certificate here
   // -----END CERTIFICATE-----
