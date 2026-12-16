@@ -26,6 +26,10 @@ type DeviceKey = {
 
 let inFlightRegistration: Promise<void> | null = null;
 
+// Desk-check logs: they show in the Metro terminal (React Native 0.74 forwards console.log). Never log tokens or proofs.
+const log = (message: string) => console.log(`[DeviceIntegrity] ${message}`);
+const shortId = (thumbprint: string) => `${thumbprint.slice(0, 10)}…`;
+
 export function deviceIntegrityEndpoint(
   configuredEndpoint: string | undefined = DEVICE_INTEGRITY_ENDPOINT,
 ): string | null {
@@ -96,9 +100,17 @@ async function readSavedRegistration(): Promise<Registration | null> {
 }
 
 async function register(integrityEndpoint: string, deviceKey: DeviceKey) {
+  log(`Registering device key ${shortId(deviceKey.thumbprint)} with mimoto`);
   const serverNonce = await fetchNonce(integrityEndpoint);
+  log('Got a one-time nonce from mimoto (GET /device/nonce)');
+  log(
+    'Asking the platform (Play Integrity / App Attest) to vouch for this device…',
+  );
   const {platform, integrityToken} = await attestDevice(
     integrityNonce(serverNonce, deviceKey.thumbprint),
+  );
+  log(
+    `${platform} attestation received, sending it to mimoto (POST /device/register)`,
   );
   const registerResponse = await fetch(
     API_URLS.deviceRegister.buildURL(integrityEndpoint),
@@ -118,6 +130,9 @@ async function register(integrityEndpoint: string, deviceKey: DeviceKey) {
     if (registerErrorBody.includes('attestation_failed')) {
       await discardRejectedAttestation().catch(() => undefined);
     }
+    log(
+      `${platform} registration REJECTED by mimoto: HTTP ${registerResponse.status} ${registerErrorBody}`,
+    );
     throw new Error(
       `Device registration failed with status ${registerResponse.status}: ${registerErrorBody}`,
     );
@@ -130,6 +145,11 @@ async function register(integrityEndpoint: string, deviceKey: DeviceKey) {
     REGISTRATION_KEY,
     JSON.stringify(newRegistration),
   );
+  log(
+    `Registered ${platform} device key ${shortId(
+      deviceKey.thumbprint,
+    )} (mimoto answered 201)`,
+  );
 }
 
 export async function ensureRegistered(
@@ -141,6 +161,11 @@ export async function ensureRegistered(
     savedRegistration?.endpoint === integrityEndpoint &&
     savedRegistration.thumbprint === deviceKey.thumbprint
   ) {
+    log(
+      `Already registered (key ${shortId(
+        deviceKey.thumbprint,
+      )}), skipping registration`,
+    );
     return;
   }
   if (!inFlightRegistration) {
@@ -164,12 +189,19 @@ export function registerDeviceInBackground(
     integrityEndpoint &&
     isDeviceIntegritySupported()
   ) {
+    log(`App is online, checking device registration at ${integrityEndpoint}`);
     backgroundRegistration = ensureRegistered(integrityEndpoint).catch(
       registrationError =>
         console.warn(
           'Background device registration failed:',
           registrationError,
         ),
+    );
+  } else if (!backgroundRegistration) {
+    log(
+      integrityEndpoint
+        ? 'Skipped: this device has no hardware keystore'
+        : 'Skipped: DEVICE_INTEGRITY_ENDPOINT is not set in .env',
     );
   }
   return backgroundRegistration ?? Promise.resolve();
@@ -179,6 +211,9 @@ export function registerDeviceInBackground(
  * Forgets that the device integrity endpoint knows the device key, e.g. after it answers device_not_registered.
  */
 export async function forgetRegistration(): Promise<void> {
+  log(
+    'mimoto does not know this device key (device_not_registered), registering again',
+  );
   await NativeModules.RNSecureKeystoreModule.storeData(REGISTRATION_KEY, '');
 }
 
@@ -210,6 +245,11 @@ export async function buildDeviceProof(
     '',
     Buffer.from(signingInput, 'utf8'),
     DEVICE_KEY_ALIAS,
+  );
+  log(
+    `Signed device proof for POST ${proofClaims.htu} with key ${shortId(
+      deviceKey.thumbprint,
+    )} (valid ${PROOF_LIFETIME_SECONDS}s), attaching X-Inji-Device-Proof`,
   );
   return `${signingInput}.${signature}`;
 }

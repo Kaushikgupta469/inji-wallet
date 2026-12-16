@@ -141,6 +141,11 @@ export async function sendTokenRequest(
 
   let response = await send(tokenRequestObject.dpopProof);
   let errorText = response.ok ? '' : await response.text();
+  console.log(
+    `[DeviceIntegrity] get-token answered HTTP ${response.status}${
+      errorText ? ` ${parseError(errorText)?.error ?? ''}` : ''
+    }`,
+  );
 
   const integrityEndpoint = deviceIntegrityEndpoint();
   if (
